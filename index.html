@@ -135,11 +135,14 @@
   </footer>
   <script>
     const TIKTOK = {
+      // 未过审请用开发者后台「沙盒」里的 Client key，可覆盖：?client_key=你的沙盒key
       clientKey: "aw5atzpmpvmm6ehf",
       redirectUri: "https://b12738566.github.io/xingyi-video-publish/oauth/callback.html",
       scope: "user.info.basic,video.upload,video.publish",
       authorizeUrl: "https://www.tiktok.com/v2/auth/authorize/",
     };
+    const pageParams = new URLSearchParams(location.search);
+    const clientKey = pageParams.get("client_key") || TIKTOK.clientKey;
 
     function randomState() {
       const a = new Uint8Array(24);
@@ -151,7 +154,7 @@
       const state = randomState();
       sessionStorage.setItem("tiktok_oauth_state", state);
       const q = new URLSearchParams({
-        client_key: TIKTOK.clientKey,
+        client_key: clientKey,
         response_type: "code",
         scope: TIKTOK.scope,
         redirect_uri: TIKTOK.redirectUri,
