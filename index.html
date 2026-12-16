@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>星熠视频发布 | 星熠时代贸易有限公司</title>
+  <meta name="description" content="星熠视频发布帮助授权用户将短视频发布至 TikTok 账号。" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e8eef5;
+      --muted: #9aa8b8;
+      --accent: #6c5ce7;
+      --accent2: #00cec9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse 120% 80% at 50% -20%, #2d1f5c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    header img {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(108, 92, 231, 0.35);
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.75rem; }
+    .tagline { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    main { max-width: 920px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { margin-top: 0; font-size: 1.15rem; color: var(--accent2); }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.5rem; }
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .legal { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/icon.jpg" width="88" height="88" alt="星熠视频发布 应用图标" />
+    <div>
+      <h1>星熠视频发布</h1>
+      <p class="tagline">星熠时代贸易有限公司 · 授权后安全发布至 TikTok</p>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>产品说明</h2>
+      <p>
+        星熠视频发布是面向内容创作者与运营团队的 Web 发布工具。用户通过 TikTok 官方授权登录后，
+        可将本地上传或云端存储的短视频发布到<strong>其本人 TikTok 账号</strong>，并自行设置标题、可见范围以及评论、合拍、拼接等互动选项。
+      </p>
+    </section>
+    <section class="card">
+      <h2>如何运作</h2>
+      <ul>
+        <li>用户在本站点击「使用 TikTok 登录」，跳转至 TikTok 官方授权页面并确认授权范围。</li>
+        <li>用户选择视频、填写标题与隐私设置，并在界面中确认后提交发布请求。</li>
+        <li>系统通过 TikTok Content Posting API 代表该用户完成发布或草稿上传；我们不会代表用户发布其未确认的内容。</li>
+        <li>用户可随时在 TikTok 账号设置中解除对本应用的授权。</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>数据与合规</h2>
+      <p>
+        我们仅处理完成发布所必需的数据（授权令牌、用户选择的视频与发帖参数）。
+        详情请参阅本站
+        <a href="privacy.html">隐私政策</a>与<a href="terms.html">服务条款</a>。
+      </p>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 星熠时代贸易有限公司</span>
+    <nav class="legal" aria-label="法律信息">
+      <a href="terms.html">服务条款</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="mailto:laibl@qq.com">联系支持</a>
+    </nav>
+  </footer>
+</body>
+</html>
