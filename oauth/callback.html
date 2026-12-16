@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TikTok 授权回调 · 星熠视频发布</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; }
+    code { background: #f4f4f4; padding: 0.2rem 0.4rem; word-break: break-all; }
+    .ok { color: #0a7; }
+    .err { color: #c00; }
+  </style>
+</head>
+<body>
+  <h1>TikTok 授权回调</h1>
+  <p id="msg">正在处理…</p>
+  <p id="codeBox" hidden>授权码 <code id="code"></code>（请在安全环境用此 code 换取 access_token，勿泄露。）</p>
+  <p><a href="../index.html">返回首页</a></p>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const code = p.get('code');
+    const err = p.get('error');
+    const msg = document.getElementById('msg');
+    const box = document.getElementById('codeBox');
+    if (err) {
+      msg.className = 'err';
+      msg.textContent = '授权未成功：' + err + (p.get('error_description') ? ' — ' + p.get('error_description') : '');
+    } else if (code) {
+      msg.className = 'ok';
+      msg.textContent = '授权成功。服务端可凭此 code 换取 access_token。';
+      document.getElementById('code').textContent = code;
+      box.hidden = false;
+    } else {
+      msg.className = 'err';
+      msg.textContent = '未收到 code，请从「使用 TikTok 登录」重新发起授权。';
+    }
+  </script>
+</body>
+</html>
