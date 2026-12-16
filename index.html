@@ -65,6 +65,23 @@
     footer a { color: var(--accent2); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .legal { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .btn-tiktok {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding: 0.75rem 1.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #fe2c55, #25f4ee);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(254, 44, 85, 0.35);
+    }
+    .btn-tiktok:hover { filter: brightness(1.05); }
+    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
   </style>
 </head>
 <body>
@@ -76,6 +93,12 @@
     </div>
   </header>
   <main>
+    <section class="card">
+      <h2>使用 TikTok 登录</h2>
+      <p>点击下方按钮前往 TikTok 官方授权页。同意后系统将跳回本站并显示授权码，供服务端安全换取访问令牌。</p>
+      <button type="button" class="btn-tiktok" id="btnLogin">使用 TikTok 登录</button>
+      <p class="hint">演示与审核用登录入口。请勿在浏览器中分享授权码；<code>client_secret</code> 仅保存在服务器。</p>
+    </section>
     <section class="card">
       <h2>产品说明</h2>
       <p>
@@ -109,5 +132,32 @@
       <a href="mailto:laibl@qq.com">联系支持</a>
     </nav>
   </footer>
+  <script>
+    const TIKTOK = {
+      clientKey: "aw5atzpmpvmm6ehf",
+      redirectUri: "https://b12738566.github.io/xingyi-video-publish/oauth/callback.html",
+      scope: "user.info.basic,video.upload,video.publish",
+      authorizeUrl: "https://www.tiktok.com/v2/auth/authorize/",
+    };
+
+    function randomState() {
+      const a = new Uint8Array(24);
+      crypto.getRandomValues(a);
+      return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    document.getElementById("btnLogin").addEventListener("click", () => {
+      const state = randomState();
+      sessionStorage.setItem("tiktok_oauth_state", state);
+      const q = new URLSearchParams({
+        client_key: TIKTOK.clientKey,
+        response_type: "code",
+        scope: TIKTOK.scope,
+        redirect_uri: TIKTOK.redirectUri,
+        state,
+      });
+      location.href = TIKTOK.authorizeUrl + "?" + q.toString();
+    });
+  </script>
 </body>
 </html>

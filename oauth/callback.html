@@ -20,16 +20,24 @@
     const p = new URLSearchParams(location.search);
     const code = p.get('code');
     const err = p.get('error');
+    const state = p.get('state');
+    const saved = sessionStorage.getItem('tiktok_oauth_state');
     const msg = document.getElementById('msg');
     const box = document.getElementById('codeBox');
     if (err) {
       msg.className = 'err';
       msg.textContent = '授权未成功：' + err + (p.get('error_description') ? ' — ' + p.get('error_description') : '');
     } else if (code) {
-      msg.className = 'ok';
-      msg.textContent = '授权成功。服务端可凭此 code 换取 access_token。';
-      document.getElementById('code').textContent = code;
-      box.hidden = false;
+      if (!saved || state !== saved) {
+        msg.className = 'err';
+        msg.textContent = 'state 校验失败，请从首页重新点击「使用 TikTok 登录」。';
+      } else {
+        sessionStorage.removeItem('tiktok_oauth_state');
+        msg.className = 'ok';
+        msg.textContent = '授权成功。服务端可凭此 code 换取 access_token。';
+        document.getElementById('code').textContent = code;
+        box.hidden = false;
+      }
     } else {
       msg.className = 'err';
       msg.textContent = '未收到 code，请从「使用 TikTok 登录」重新发起授权。';
