@@ -87,9 +87,10 @@
 <body>
   <header>
     <img src="assets/icon.jpg" width="88" height="88" alt="星熠视频发布 应用图标" />
-    <div>
+    <div style="flex: 1;">
       <h1>星熠视频发布</h1>
       <p class="tagline">星熠时代贸易有限公司 · 授权后安全发布至 TikTok</p>
+      <button type="button" class="btn-tiktok" id="btnLoginHeader">使用 TikTok 登录</button>
     </div>
   </header>
   <main>
@@ -146,7 +147,7 @@
       return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
     }
 
-    document.getElementById("btnLogin").addEventListener("click", () => {
+    function startTikTokLogin() {
       const state = randomState();
       sessionStorage.setItem("tiktok_oauth_state", state);
       const q = new URLSearchParams({
@@ -157,7 +158,9 @@
         state,
       });
       location.href = TIKTOK.authorizeUrl + "?" + q.toString();
-    });
+    }
+    document.getElementById("btnLogin").addEventListener("click", startTikTokLogin);
+    document.getElementById("btnLoginHeader").addEventListener("click", startTikTokLogin);
   </script>
 </body>
 </html>
